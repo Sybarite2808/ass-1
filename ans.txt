@@ -1,0 +1,81 @@
+ Task 1 — Types & Coercion Probe
+console.log("T1");
+const probes = [
+  ["2" + 3],
+  ["2" - 3],
+  [Boolean(0)],
+  [Boolean("0")],
+  [Number(true)],
+  [5 + true],
+  [typeof null],
+  [Number("  ")],
+  [0 / 0],
+  [typeof []]
+];
+console.log(probes);
+
+ Task 2 — Clean Names
+console.log("T2");
+const rawNames = ["Avi", "", "  Zee ", "  ", "Mia", "\t", "  Sam"];
+const clean = [];
+let skipped = 0;
+for (const name of rawNames) {
+  const trimmed = name.trim();
+  if (trimmed) clean.push(trimmed);
+  else skipped++;
+}
+console.log({ clean, skipped });
+
+ Task 3 — Scores: Total, Average, Max
+console.log("T3");
+const scores = [8, 9, 6, 10, 7];
+let total = 0;
+let maxScore = scores[0];
+for (const s of scores) {
+  total += s;
+  if (s > maxScore) maxScore = s;
+}
+let avg = total / scores.length;
+console.log({ total, avg, maxScore });
+
+ Task 4 — First Bad Data
+console.log("T5");
+const data = [5, 0, 3, -1, 7, 7];
+let badIndex = -1;
+let badValue = null;
+for (let i = 0; i < data.length; i++) {
+  if (data[i] < 0) {
+    badIndex = i;
+    badValue = data[i];
+    break;
+  }
+}
+if (badIndex === -1) console.log("CLEAN");
+else console.log({ badIndex, badValue });
+
+ Task 5 — Coin Tally with Validation
+console.log("T6");
+const coins = [1, 2, 5, 2, 1, 1, 5, 2, 3];
+let result = { valid: true, count: 0, total: 0, ones: 0, twos: 0, fives: 0, firstInvalid: null };
+for (const c of coins) {
+  if (![1, 2, 5].includes(c)) {
+    result.valid = false;
+    result.firstInvalid = c;
+    break;
+  }
+  result.count++;
+  result.total += c;
+  if (c === 1) result.ones++;
+  else if (c === 2) result.twos++;
+  else if (c === 5) result.fives++;
+}
+console.log(result);
+
+ Task 6 — Day Type
+console.log("T7");
+const dayNum = 6;
+let dayType = "";
+if (dayNum >= 1 && dayNum <= 5) dayType = "Weekday";
+else if (dayNum === 6 || dayNum === 7) dayType = "Weekend";
+else dayType = "Invalid";
+console.log(dayType);
